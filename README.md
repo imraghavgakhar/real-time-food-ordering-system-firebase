@@ -60,6 +60,8 @@ This application follows a fully serverless architecture — no backend server m
 
 ---
 
+## ⏱ ETA Logic
+
 ETA =
 (Orders Ahead × 15 mins)
 (Current Order Items × 15 mins)
@@ -110,4 +112,3 @@ For educational and portfolio demonstration purposes.
 
 
 
-## ⏱ ETA Logic

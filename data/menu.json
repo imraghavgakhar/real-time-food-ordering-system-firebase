@@ -1,0 +1,139 @@
+{
+  "categories": [
+    {
+      "name": "Juices & Smoothies",
+      "items": [
+        {
+          "id": "juice_mellow_yellow",
+          "name": "Fruit Juice (Mellow Yellow) 300 ML",
+          "description": "Premium quality oranges",
+          "price": 60,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "juice_green_glow",
+          "name": "Vegetable Juice (Green Glow) 300 ML",
+          "description": "Cucumber, mint & lemon",
+          "price": 60,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "juice_detox_fuel",
+          "name": "Vegetable Juice (Detox Fuel) 300 ML",
+          "description": "Carrot, beetroot, amla & apple",
+          "price": 70,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "smoothie_gym_fuel",
+          "name": "Gym Fuel Smoothie 300 ML",
+          "description": "Banana, peanut butter, skimmed milk & organic honey",
+          "price": 90,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "smoothie_blush_rush",
+          "name": "Blush Rush Smoothie 300 ML",
+          "description": "Strawberries, yogurt & organic honey",
+          "price": 80,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "smoothie_choco_loco",
+          "name": "Choco Loco Smoothie 300 ML",
+          "description": "Banana, cocoa powder, skimmed milk & dates",
+          "price": 80,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "hot_chocolate",
+          "name": "Hot Chocolate (Instant)",
+          "description": "Premium quality instant hot chocolate",
+          "price": 60,
+          "prepTime": 5,
+          "type": "veg"
+        }
+      ]
+    },
+
+    {
+      "name": "Salads",
+      "items": [
+        {
+          "id": "salad_veg_sub",
+          "name": "Veg Sub Salad 300 ML",
+          "description": "Sweet corn, sprouts, lettuce, onion, tomato, cucumber & premium sauces",
+          "price": 120,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "salad_egg_sub",
+          "name": "Egg Sub Salad 300 ML",
+          "description": "Boiled eggs, sweet corn, sprouts, lettuce & premium sauces",
+          "price": 140,
+          "prepTime": 15,
+          "type": "nonveg"
+        },
+        {
+          "id": "salad_chicken_sub",
+          "name": "Chicken Sub Salad 300 ML",
+          "description": "Diced chicken, sweet corn, sprouts, lettuce & premium sauces",
+          "price": 150,
+          "prepTime": 15,
+          "type": "nonveg"
+        }
+      ]
+    },
+
+    {
+      "name": "Bao Momos",
+      "items": [
+        {
+          "id": "bao_momo_veg",
+          "name": "Bao MOMO Veg",
+          "description": "Soft bao filled with veg stuffing",
+          "price": 80,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "bao_momo_nonveg",
+          "name": "Bao MOMO Non-Veg",
+          "description": "Soft bao filled with non-veg stuffing",
+          "price": 100,
+          "prepTime": 15,
+          "type": "nonveg"
+        }
+      ]
+    },
+
+    {
+      "name": "Subs (6 Inch)",
+      "items": [
+        {
+          "id": "sub_6inch_veg",
+          "name": "Veg Sub (6 Inch)",
+          "description": "Multigrain roll with fresh veggies & sauces",
+          "price": 120,
+          "prepTime": 15,
+          "type": "veg"
+        },
+        {
+          "id": "sub_6inch_nonveg",
+          "name": "Chicken Sub (6 Inch)",
+          "description": "Multigrain roll with diced chicken & sauces",
+          "price": 150,
+          "prepTime": 15,
+          "type": "nonveg"
+        }
+      ]
+    }
+  ]
+}

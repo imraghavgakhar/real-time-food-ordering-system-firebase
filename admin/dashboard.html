@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food District | Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* ===============================
+       DASHBOARD LAYOUT
+    =============================== */
+
+    body {
+      padding: 20px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logout-btn {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .filters {
+      margin: 18px 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #orders {
+      margin-top: 15px;
+    }
+
+    /* ===============================
+       SHOP TOGGLE
+    =============================== */
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      background-color: #777;
+      border-radius: 34px;
+      top: 0; left: 0; right: 0; bottom: 0;
+      transition: .3s ease;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: .3s ease;
+    }
+
+    input:checked + .slider {
+      background-color: #2ecc71;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* ===============================
+       NEW ORDER ALERT
+    =============================== */
+
+    #alertBar {
+      display: none;
+      position: sticky;
+      top: 0;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-weight: 600;
+      text-align: center;
+      background: linear-gradient(90deg,#ff3b3b,#ff6b6b);
+      color: #fff;
+      animation: pulseAlert 1.2s infinite;
+    }
+
+    @keyframes pulseAlert {
+      0% { box-shadow:0 0 10px rgba(255,0,0,.4); }
+      50% { box-shadow:0 0 25px rgba(255,0,0,.8); }
+      100% { box-shadow:0 0 10px rgba(255,0,0,.4); }
+    }
+
+    #alertBar button {
+      margin-left: 15px;
+      background: #000;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* ===============================
+       ANALYTICS TABLE
+    =============================== */
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    th {
+      font-weight: 600;
+    }
+
+    hr {
+      margin: 35px 0;
+      opacity: 0.2;
+    }
+   .order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.order-actions button {
+  flex: 1 1 calc(50% - 8px); /* 2 buttons per row */
+  min-width: 120px;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+@media (max-width: 500px) {
+  .order-actions button {
+    flex: 1 1 100%; /* Full width on very small screens */
+  }
+}
+.analytics-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.analytics-summary {
+  display: flex;
+  gap: 40px;
+  margin: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===============================
+       HEADER
+  =============================== -->
+
+  <div class="dashboard-header">
+
+    <h2>🧑‍🍳 Food District – Admin Panel</h2>
+
+    <div class="header-actions">
+      
+      <select id="themeSelector">
+        <option value="blackfire">🔥 Blackfire</option>
+        <option value="morning">☀️ Morning</option>
+        <option value="naruto">🍥 Naruto</option>
+        <option value="velvet">🎀 Velvet</option>
+        <option value="neonscam">🎮 NeonScam</option>
+      </select>
+
+      <button id="logoutBtn" class="logout-btn">
+        Logout
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ===============================
+       SHOP STATUS
+  =============================== -->
+
+  <div style="margin:20px 0;">
+    <label class="switch">
+      <input type="checkbox" id="shopToggle">
+      <span class="slider"></span>
+    </label>
+    <span id="shopStatusText" style="margin-left:10px;font-weight:600;"></span>
+  </div>
+
+  <!-- ===============================
+       NEW ORDER ALERT
+  =============================== -->
+
+  <div id="alertBar">
+    🔔 <span id="alertCount">0</span> New Order(s) Waiting!
+    <button onclick="markAllSeen()">Mark as Seen</button>
+  </div>
+
+  <!-- ===============================
+       FILTERS
+  =============================== -->
+
+  <div class="filters">
+    <button onclick="setFilter('ALL')">All</button>
+    <button onclick="setFilter('ACTIVE')">Active</button>
+    <button onclick="setFilter('COMPLETED')">Completed</button>
+  </div>
+
+  <!-- ===============================
+       ORDERS
+  =============================== -->
+
+  <div id="orders"></div>
+
+  <hr>
+
+  <!-- ===============================
+       ANALYTICS
+  =============================== -->
+
+  <h2>📊 Analytics</h2>
+
+<div class="analytics-controls">
+  <button onclick="setAnalyticsFilter('ALL')">All Time</button>
+  <button onclick="setAnalyticsFilter('TODAY')">Today</button>
+  <button onclick="setAnalyticsFilter('WEEK')">This Week</button>
+  <button onclick="setAnalyticsFilter('MONTH')">This Month</button>
+</div>
+
+<div class="analytics-summary">
+  <div>
+    <strong>Total Orders:</strong>
+    <span id="totalOrders">0</span>
+  </div>
+  <div>
+    <strong>Total Revenue:</strong>
+    ₹<span id="totalRevenue">0</span>
+  </div>
+</div>
+
+
+  <h3>Top Items</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Total Quantity</th>
+      </tr>
+    </thead>
+    <tbody id="itemAnalytics"></tbody>
+  </table>
+
+  <h3 style="margin-top:25px;">Employee Orders</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Order Count</th>
+        <th>Total Spend (₹)</th>
+      </tr>
+    </thead>
+    <tbody id="employeeAnalytics"></tbody>
+  </table>
+
+
+  <!-- Scripts -->
+  <script src="../js/theme.js"></script>
+  <script type="module" src="./admin.js"></script>
+<!-- =============================
+       FOOTER
+  ============================== -->
+<!-- =============================
+     🌐 GLOBAL FOOTER
+============================== -->
+
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>Food District</h3>
+      <p>
+        Fresh. Healthy. Fast.<br>
+        Internal ordering platform.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="/index.html">Menu</a>
+      <a href="/track.html">Track Order</a>
+      
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Support</p>
+      <p>📞 +91-XXXXXXXXXX</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Food District | All Rights Reserved  
+    </div>
+
+</footer>
+</body>
+</html>

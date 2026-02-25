@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order – Food District</title>
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Theme Script -->
+  <script src="js/theme.js" defer></script>
+
+  <style>
+    .track-wrapper {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      min-width: 220px;
+    }
+
+    .search-box button {
+      border-radius: 8px;
+      padding: 10px 16px;
+    }
+
+    .track-result {
+      margin-top: 30px;
+      text-align: left;
+    }
+
+    .track-back {
+      margin-top: 25px;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Theme Selector -->
+  <div style="text-align:right; padding:15px 20px;">
+    <select id="themeSelector" style="border-radius:8px;">
+      <option value="blackfire">🔥 Blackfire</option>
+      <option value="morning">☀️ Morning</option>
+      <option value="naruto">🍥 Naruto</option>
+      <option value="velvet">🎀 Velvet</option>
+      <option value="neonscam">🎮 NeonScam</option>
+    </select>
+  </div>
+
+  <!-- Content -->
+  <div class="track-wrapper">
+
+    <h2>🔎 Track Your Order</h2>
+    <p style="opacity:.7;">
+      Enter your Employee ID to see live status
+    </p>
+
+    <div class="search-box">
+      <input
+        id="empIdInput"
+        placeholder="Employee ID (e.g. BMI0001)"
+        autocomplete="off"
+      />
+      <button class="primary-btn" onclick="searchOrder()">
+        Search
+      </button>
+    </div>
+
+    <div id="result" class="track-result"></div>
+
+    <div class="track-back">
+      <a href="index.html" class="ghost-btn">
+        ← Back to Menu
+      </a>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/track.js"></script>
+<!-- =============================
+       FOOTER
+  ============================== -->
+<!-- =============================
+     🌐 GLOBAL FOOTER
+============================== -->
+
+<footer class="site-footer">
+
+  <div class="footer-container">
+
+    <div class="footer-col">
+      <h3>Food District</h3>
+      <p>
+        Fresh. Healthy. Fast.<br>
+        Internal ordering platform.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="/index.html">Menu</a>
+      <a href="/track.html">Track Order</a>
+      
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Support</p>
+      <p>📞 +91-XXXXXXXXXX</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 Food District | All Rights Reserved  
+    </div>
+
+</footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Food District | Admin Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Global Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+    }
+
+    .login-wrapper {
+      text-align: center;
+      padding: 40px 30px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      max-width: 380px;
+      width: 90%;
+      animation: fadeIn .6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      width: 160px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .google-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all .3s ease;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .theme-select {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      border-radius: 8px;
+      padding: 4px 8px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Theme Selector -->
+  <select id="themeSelector" class="theme-select">
+    <option value="blackfire">🔥 Blackfire</option>
+    <option value="morning">☀️ Morning</option>
+    <option value="naruto">🍥 Naruto</option>
+    <option value="velvet">🎀 Velvet</option>
+    <option value="neonscam">🎮 NeonScam</option>
+  </select>
+
+  <div class="login-wrapper">
+
+    <img 
+      src="../assets/images/FoodDistrict_Logo.png" 
+      alt="Food District Logo"
+      class="login-logo"
+    >
+
+    <h1>Admin Login</h1>
+
+    <button id="loginBtn" class="google-btn primary-btn">
+      🔐 Login with Google
+    </button>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/theme.js"></script>
+
+  <script type="module">
+    import { adminLogin } from "./admin.js";
+    document.getElementById("loginBtn")
+      .addEventListener("click", adminLogin);
+  </script>
+
+</body>
+</html>
